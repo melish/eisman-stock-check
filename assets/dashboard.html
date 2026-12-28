@@ -1,0 +1,255 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.pe{color:var(--color-fg);font-family:var(--font-anthropic-sans);max-width:1080px;margin:0 auto;font-variant-numeric:tabular-nums;line-height:1.55}
+.pe *{box-sizing:border-box;min-width:0}
+.pe h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.pe h2{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 6px;text-wrap:balance}
+.pe h3{font-size:16px;font-weight:600;margin:0 0 4px}
+.pe p{margin:0 0 12px;max-width:70ch}
+.pe section{margin-top:44px}
+.pe .mut{color:var(--color-fg-muted);font-size:14px}
+.pe .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.pe .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:18px}
+.pe .big{font-family:var(--font-anthropic-serif);font-size:44px;line-height:1.1}
+.pe .stats{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:14px 0 0;font-size:15px}
+.pe .stats dt{color:var(--color-fg-muted)}.pe .stats dd{margin:0;text-align:right}
+.pe .tests{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--color-border-line)}
+.pe .tests li{padding:9px 0;border-bottom:1px solid var(--color-border-line);font-size:15px}
+.pe .tests li:last-child{border-bottom:0;padding-bottom:0}
+.pe .chart{position:relative;margin-top:14px;min-height:220px}
+.pe .row{display:grid;grid-template-columns:minmax(96px,170px) 1fr;gap:12px;align-items:center;min-height:36px;border-radius:4px}
+.pe .row:hover,.pe .row:focus-visible{background:var(--color-panel)}
+.pe .row.f .nm{font-weight:600}
+.pe .nm{font-size:14px;line-height:1.2}
+.pe .grp{font-size:14px;color:var(--color-fg-muted);margin:12px 0 2px}
+.pe .tr{position:relative;height:36px;margin-inline:14px}
+.pe .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--cds-chart-grid)}
+.pe .ln{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--cds-chart-muted)}
+.pe .rg{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:4px;background:var(--cds-chart-muted);opacity:.45}
+.pe .av{position:absolute;top:50%;height:18px;margin-top:-9px;width:2px;margin-left:-1px;background:var(--color-fg)}
+.pe .dt{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--c);background:var(--c);box-shadow:0 0 0 2px var(--color-bg)}
+.pe .dt.o{background:var(--color-bg)}
+.pe .lb{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap}
+.pe .lb.l{transform:translate(-100%,-50%)}
+.pe .ax{position:relative;height:20px;margin-inline:14px;font-size:13px;color:var(--cds-text-secondary)}
+.pe .ax span{position:absolute;transform:translateX(-50%)}
+.pe .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px}
+.pe .key i{position:relative;display:inline-block;width:18px;height:14px;margin-right:6px;vertical-align:-2px;--c:var(--color-fg-muted)}
+.pe .key .dt,.pe .key .av,.pe .key .rg{left:9px}.pe .key .rg{left:0;width:18px}
+.pe .tip{position:absolute;z-index:3;max-width:250px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:8px 10px;font-size:13px;pointer-events:none;white-space:pre-line}
+.pe .wrap{overflow-x:auto;margin-top:12px}
+.pe table{border-collapse:collapse;width:100%;font-size:14px}
+.pe th,.pe td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pe th{font-weight:500;color:var(--color-fg-muted);white-space:normal;vertical-align:bottom;min-width:74px}
+.pe th:first-child,.pe td:first-child{text-align:left;padding-left:0;position:sticky;left:0;background:var(--color-bg)}
+.pe tr.f td{font-weight:600}
+.pe .ok{color:var(--color-ok)}.pe .bad{color:var(--color-bad)}
+.pe a{color:inherit;text-underline-offset:3px}
+.pe details{margin-top:44px;border-top:1px solid var(--color-border-line);padding-top:14px}
+.pe summary{cursor:pointer;font-weight:600}
+.pe details li{margin-bottom:8px;max-width:75ch}
+.pe .last{margin:0}
+</style>
+<div class="pe">
+<header>
+<h1 id="title">%%TITLE%%</h1>
+<p>%%INTRO%%</p>
+<p class="mut">%%ASOF%% This is analysis, not investment advice.</p>
+</header>
+
+<section id="verdicts" class="two">%%CARDS%%</section>
+%%EXTRA%%
+<section id="now" data-embeddable>
+<h2>%%NOW_H%%</h2>
+<p class="mut">%%NOW_P%%</p>
+<div class="key" id="nowkey"><span class="k2"><i><span class="dt o"></span></i>Trailing P/E</span><span><i><span class="dt"></span></i>%%YARD%%</span></div>
+<div class="chart" data-draw="nowchart" data-source="tests"></div>
+</section>
+
+<section id="history" data-embeddable>
+<h2>%%HISTORY_H%%</h2>
+<p class="mut">%%HISTORY_P%%</p>
+<div class="key"><span><i><span class="rg"></span></i>Year-end range, @@YEARS@@</span><span><i><span class="av"></span></i>Average</span><span><i><span class="dt"></span></i>Now</span></div>
+<div class="chart" data-draw="histchart" data-source="tests"></div>
+</section>
+
+<section id="test1">
+<h2>%%CHEAP_H%%</h2>
+<p>%%CHEAP_P%%</p>
+<div class="wrap"><table data-source="tests" data-row-key="ticker"><thead><tr><th data-field="ticker">Company</th><th data-field="yard">%%YARD%%</th><th data-field="vs_peers">Against peers</th><th data-field="vs_history">Against own average</th><th data-field="growth">%%GROWTH%%</th><th data-field="per_growth">%%YARD%% per point of growth</th><th data-field="vs_growth">That, against peers</th><th data-field="cheap_count">Cheap on</th><th data-field="%%SECOND_FIELD%%">%%SECOND%%</th></tr></thead><tbody data-draw="t1"></tbody></table></div>
+<p class="mut">%%CHEAP_N%%</p>
+</section>
+
+<section id="test2">
+<h2>%%MOAT_H%%</h2>
+<p>%%MOAT_P%%</p>
+<div class="wrap"><table data-source="tests" data-row-key="ticker"><thead><tr><th data-field="ticker">Company</th><th data-field="roe_now">Return on equity, now</th><th data-field="roe_avg">Average of past years</th><th data-field="roe_low">Lowest year</th><th data-field="roic_now">Return on invested capital</th><th data-field="op_margin">Operating margin</th><th data-field="debt_ebitda">Debt / EBITDA</th></tr></thead><tbody data-draw="t2"></tbody></table></div>
+<p class="mut">%%MOAT_N%%</p>
+</section>
+
+<section id="test3">
+<h2>%%EARNINGS_H%%</h2>
+<p>%%EARNINGS_P%%</p>
+<div class="wrap"><table data-source="tests" data-row-key="ticker"><thead><tr><th data-field="ticker">Company</th><th data-field="g1">EPS growth, this year est.</th><th data-field="g2">EPS growth, next year est.</th><th data-field="worst">Worst past year for EPS</th><th data-field="change_52w">Share price, 52 weeks</th></tr></thead><tbody data-draw="t3"></tbody></table></div>
+<p class="mut">%%EARNINGS_N%%</p>
+</section>
+
+<section id="cash">
+<h2>%%CASH_H%%</h2>
+<p>%%CASH_P%%</p>
+<div class="wrap"><table data-source="tests" data-row-key="ticker"><thead><tr><th data-field="ticker">Company</th><th data-field="ev_ebitda">EV / EBITDA</th><th data-field="capex_share">Capital spending, share of operating cash</th><th data-field="p_fcf">Price / free cash flow</th></tr></thead><tbody data-draw="t4"></tbody></table></div>
+<p class="mut">%%CASH_N%%</p>
+</section>
+
+<section id="thesis">
+<h2>Before buying: one sentence, and what would prove it wrong</h2>
+<p>Eisman’s guard against holding on after the reason has gone is to write down “I own this because…” and the one or two numbers that would end it. These are drafts to edit.</p>
+<div class="two">%%THESES%%</div>
+</section>
+
+<details>
+<summary>Method, thresholds and sources</summary>
+<ul>
+<li>The method follows Steve Eisman’s <a href="https://www.youtube.com/watch?v=XwupghZ8G2E&amp;t=1063s">explanation of cheap stocks</a>: cheap on the yardstick the sector uses, a real moat, and earnings likely to hold. This page is not made or endorsed by him.</li>
+<li>He gives no numeric cut-offs. Here a comparison counts as cheap when it is more than 5% below, and expensive when more than 5% above. The verdicts on moat and earnings are judgements.</li>
+<li>The peer figure is the median of the other companies in the group. The company’s own average uses fiscal year-end readings and needs at least three.</li>
+<li>“Price that would pass as cheap” is where all three comparisons are at least 5% below, with estimates and peers unchanged. It is arithmetic, not a forecast.</li>
+<li>“n/a” means missing or not meaningful, such as growth from earnings close to zero.</li>
+%%NOTES%%
+</ul>
+</details>
+</div>
+<script>
+const CONFIG = /*CONFIG*/{};
+dash.calc('tests', {
+  title: 'Eisman tests by company',
+  description: 'Compares each company’s yardstick with peers, own history and growth, and works out returns, earnings growth and cash measures.',
+  inputs: ['companies', 'history'],
+  fn: (companies, history) => {
+    const yardstick = '/*YARD*/';
+    const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+    const ok = (a) => a.filter((v) => v !== null);
+    const median = (a) => { const s = ok(a).sort((x, y) => x - y), m = s.length >> 1; return !s.length ? null : s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+    const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+    const r = (v, d) => (v === null || !Number.isFinite(v) ? null : Number(v.toFixed(d)));
+    const vs = (a, b) => (a === null || b === null ? null : (a / b - 1) * 100);
+    const words = ['ticker', 'name', 'group', 'currency'];
+    const all = companies.map((o) => {
+      const q = {}; for (const k in o) q[k] = words.includes(k) ? o[k] : num(o[k]);
+      q.yard = q[yardstick] > 0 ? q[yardstick] : null;
+      q.per = q.yard !== null && q.growth > 0 ? q.yard / q.growth : null;
+      return q;
+    });
+    return all.map((o) => {
+      const h = history.filter((x) => x.ticker === o.ticker).sort((a, b) => a.year - b.year);
+      const y = ok(h.map((x) => num(x[yardstick]))), roe = ok(h.map((x) => num(x.roe))), eps = ok(h.map((x) => num(x.eps)));
+      const peers = all.filter((x) => x.group === o.group && x.ticker !== o.ticker);
+      const pm = median(peers.map((x) => x.yard)), gm = median(peers.map((x) => x.per)), avg = y.length >= 3 ? mean(y) : null;
+      const vp = vs(o.yard, pm), vh = vs(o.yard, avg), vg = vs(o.per, gm);
+      const falls = eps.slice(1).map((v, i) => (eps[i] > 0 ? (v / eps[i] - 1) * 100 : null));
+      const caps = [avg, pm, gm === null || !(o.growth > 0) ? null : gm * o.growth];
+      let target = null;
+      if (o.yard !== null && !caps.includes(null)) {
+        const f = 0.95 * Math.min(...caps) / o.yard;
+        target = yardstick.startsWith('ev_') ? o.price * (o.ev * f - (o.ev - o.market_cap)) / o.market_cap : o.price * f;
+      }
+      const g = (a, b) => (o.eps_thin || !(b > 0) || a === null ? null : (a / b - 1) * 100);
+      return {
+        ...o, yard: r(o.yard, 2), per_growth: r(o.per, 2), peer_median: r(pm, 2),
+        hist_avg: r(avg, 2), hist_low: y.length ? Math.min(...y) : null, hist_high: y.length ? Math.max(...y) : null,
+        vs_peers: r(vp, 1), vs_history: r(vh, 1), vs_growth: r(vg, 1),
+        cheap_count: [vp, vh, vg].filter((v) => v !== null && v < -5).length,
+        cheap_price: target > 0 ? r(target, 2) : null,
+        roe_avg: r(mean(roe), 1), roe_low: roe.length ? Math.min(...roe) : null,
+        g1: r(g(o.eps_e1, o.eps_last), 1), g2: r(g(o.eps_e2, o.eps_e1), 1),
+        worst: ok(falls).length ? r(Math.min(...ok(falls)), 1) : null,
+        capex_share: o.ocf > 0 && o.capex !== null ? r(o.capex / o.ocf * 100, 0) : null
+      };
+    });
+  }
+});
+const has = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+const minus = (v, d) => (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(d);
+const sg = (v, d) => (v > 0 ? '+' : '') + minus(v, d) + '%';
+const money = (v, row, d) => (row.currency === 'USD' ? '$' + v.toFixed(d) : v.toFixed(d) + ' ' + (row.currency || ''));
+const F = { x: (v) => v.toFixed(1) + '×', n1: (v) => minus(v, 1), n2: (v) => minus(v, 2), s: (v) => sg(v, 1), p: (v) => minus(v, 1) + '%', p0: (v) => minus(v, 0) + '%', m: (v, o) => money(v, o, 2), m0: (v, o) => money(v, o, 0), c: (v) => v + ' of 3', w: (v) => (v <= -100 ? 'turned to a loss' : sg(v, 1)) };
+const fmt = (f, v, row) => (has(v) ? F[f](Number(v), row) : 'n/a');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const focus = (t) => CONFIG.focus.includes(t);
+const wait = (box, st) => box.replaceChildren(...(st === 'error' ? [el('p', 'mut', 'This chart’s data did not load.')] : []));
+
+dash.onData(() => { for (const k of document.querySelectorAll('.pe .k2')) k.hidden = CONFIG.yard !== 'fwd_pe'; });
+
+dash.draw('n', (e) => {
+  const d = dash.data(e.dataset.source), i = e.dataset.where.indexOf('=');
+  const row = d.status === 'ok' && d.data.find((x) => x[e.dataset.where.slice(0, i)] === e.dataset.where.slice(i + 1));
+  e.textContent = row ? fmt(e.dataset.f, row[e.dataset.field], row) : '—';
+});
+
+function scale(values) {
+  const v = values.filter(has).map(Number), a = Math.min(...v), b = Math.max(...v);
+  const step = d3.tickStep(a * 0.9, b * 1.12, 5);
+  return [Math.floor(a * 0.9 / step) * step, Math.ceil(b * 1.12 / step) * step, step];
+}
+function rows(box, data, values, paint, tipText) {
+  const [lo, hi, step] = scale(values), X = (v) => (v - lo) / (hi - lo) * 100;
+  const marks = d3.range(0, Math.round((hi - lo) / step) + 1).map((i) => +(lo + i * step).toFixed(6));
+  const tip = el('div', 'tip'); tip.hidden = true;
+  const out = []; let g = null;
+  for (const o of data) {
+    if (o.group !== g) { g = o.group; out.push(el('div', 'grp', g)); }
+    const row = el('div', 'row' + (focus(o.ticker) ? ' f' : '')); row.tabIndex = 0;
+    row.setAttribute('role', 'img'); row.setAttribute('aria-label', tipText(o).replace(/\n/g, ', '));
+    const tr = el('div', 'tr');
+    tr.style.setProperty('--c', focus(o.ticker) ? dash.colors[0] : 'var(--color-fg-muted)');
+    for (const v of marks) { const l = el('i', 'gl'); l.style.left = X(v) + '%'; tr.append(l); }
+    if (has(o.yard)) paint(tr, o, X); else tr.append(el('span', 'lb', 'n/a'));
+    row.append(el('div', 'nm', o.name), tr); out.push(row);
+    const show = () => { tip.textContent = tipText(o); tip.hidden = false; tip.style.top = row.offsetTop + row.offsetHeight + 'px'; tip.style.left = Math.max(0, Math.min(box.clientWidth - tip.offsetWidth, box.clientWidth * .4)) + 'px'; };
+    row.onpointerenter = show; row.onfocus = show; row.onpointerleave = row.onblur = () => { tip.hidden = true; };
+  }
+  const ax = el('div', 'row'), a = el('div', 'ax');
+  for (const v of marks) { const s = el('span', '', v); s.style.left = X(v) + '%'; a.append(s); }
+  ax.append(el('div', 'nm mut', CONFIG.label), a); out.push(ax, tip);
+  box.replaceChildren(...out);
+}
+const put = (tr, cls, left, text) => { const e = el('span', cls, text); e.style.left = left; tr.append(e); return e; };
+
+dash.draw('nowchart', (box) => {
+  const d = dash.data('tests'); if (d.status !== 'ok' || !d.data) return wait(box, d.status);
+  const two = CONFIG.yard === 'fwd_pe';
+  rows(box, d.data, d.data.flatMap((o) => (two ? [o.yard, o.pe] : [o.yard])), (tr, o, X) => {
+    const other = two && has(o.pe) ? o.pe : null, left = other === null ? o.yard : Math.min(o.yard, other), right = other === null ? o.yard : Math.max(o.yard, other);
+    if (other !== null) { put(tr, 'ln', X(left) + '%').style.width = X(right) - X(left) + '%'; put(tr, 'dt o', X(other) + '%'); put(tr, 'lb l', `calc(${X(left)}% - 11px)`, left.toFixed(1)); }
+    put(tr, 'dt', X(o.yard) + '%');
+    put(tr, 'lb', `calc(${X(right)}% + 11px)`, right.toFixed(1));
+  }, (o) => `${o.name}\n${CONFIG.label} ${fmt('n2', o.yard, o)}` + (two ? `\nTrailing P/E ${fmt('n2', o.pe, o)}` : ''));
+});
+dash.draw('histchart', (box) => {
+  const d = dash.data('tests'); if (d.status !== 'ok' || !d.data) return wait(box, d.status);
+  rows(box, d.data, d.data.flatMap((o) => [o.yard, ...(has(o.hist_avg) ? [o.hist_low, o.hist_high] : [])]), (tr, o, X) => {
+    const h = has(o.hist_avg);
+    if (h) { put(tr, 'rg', X(o.hist_low) + '%').style.width = X(o.hist_high) - X(o.hist_low) + '%'; put(tr, 'av', X(o.hist_avg) + '%'); }
+    put(tr, 'dt', X(o.yard) + '%');
+    put(tr, 'lb', `calc(${X(h ? Math.max(o.hist_high, o.yard) : o.yard)}% + 11px)`, h ? sg(o.vs_history, 0) : 'short history');
+  }, (o) => `${o.name}\nNow ${fmt('n2', o.yard, o)}\nAverage ${fmt('n2', o.hist_avg, o)}` + (has(o.hist_avg) ? `\nRange ${o.hist_low.toFixed(2)} to ${o.hist_high.toFixed(2)}` : ''));
+});
+
+function table(name, cols) {
+  dash.draw(name, (tb) => {
+    const d = dash.data('tests');
+    if (d.status !== 'ok' || !d.data) return tb.replaceChildren();
+    tb.replaceChildren(...d.data.map((o) => {
+      const tr = el('tr', focus(o.ticker) ? 'f' : ''); tr.dataset.key = o.ticker;
+      tr.append(el('td', '', o.ticker));
+      for (const [k, f, judge] of cols) tr.append(el('td', judge && has(o[k]) ? (o[k] < -5 ? 'ok' : o[k] > 5 ? 'bad' : '') : '', fmt(f, o[k], o)));
+      return tr;
+    }));
+  });
+}
+table('t1', [['yard', 'x'], ['vs_peers', 's', 1], ['vs_history', 's', 1], ['growth', 'p'], ['per_growth', 'n2'], ['vs_growth', 's', 1], ['cheap_count', 'c'], [CONFIG.second, 'x']]);
+table('t2', [['roe_now', 'p'], ['roe_avg', 'p'], ['roe_low', 'p'], ['roic_now', 'p'], ['op_margin', 'p'], ['debt_ebitda', 'x']]);
+table('t3', [['g1', 's'], ['g2', 's'], ['worst', 'w'], ['change_52w', 's']]);
+table('t4', [['ev_ebitda', 'x'], ['capex_share', 'p0'], ['p_fcf', 'x']]);
+</script>

@@ -1,0 +1,5 @@
+ticker,name,group,currency,price,market_cap,ev,pe,fwd_pe,ev_ebitda,p_fcf,growth,eps_last,eps_e1,eps_e2,eps_thin,ocf,capex,op_margin,debt_ebitda,roe_now,roic_now,change_52w
+AAA,Alpha Tools,Invented toolmakers,USD,90,9000,10000,16,14,9,18,10,5.0,5.8,6.4,,700,200,20,1.5,24,16,5
+BBB,Beta Tools,Invented toolmakers,USD,50,5000,6000,22,19,12,25,8,2.2,2.4,2.6,,400,150,15,2.0,15,10,12
+CCC,Gamma Tools,Invented toolmakers,USD,30,3000,3300,21,18,11,24,9,1.4,1.5,1.7,,250,90,14,1.8,14,9,-3
+DDD,Delta Tools,Invented toolmakers,USD,8,800,1600,,,13,,6,0.02,-0.05,0.1,1,90,70,3,5.5,-2,3,-40

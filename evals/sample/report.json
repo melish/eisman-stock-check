@@ -1,0 +1,81 @@
+{
+ "title": "Alpha Tools passes all three tests",
+ "short_title": "Sample: Alpha Tools",
+ "intro": "Invented companies, for testing the page. Alpha trades at {{AAA.yard:x}} forward earnings, against {{AAA.peer_median:x}} for its peers.",
+ "asof": "Invented prices.",
+ "focus": [
+  "AAA"
+ ],
+ "yardstick": "fwd_pe",
+ "growth_label": "EPS growth forecast, 3 years",
+ "data_note": "Invented numbers for testing.",
+ "cards": [
+  {
+   "ticker": "AAA",
+   "cheap": {
+    "verdict": "Yes",
+    "text": "Cheaper than peers, than its own past and for its growth."
+   },
+   "moat": {
+    "verdict": "Yes",
+    "text": "High returns, and prices rose {{facts.price_rise:p}}."
+   },
+   "earnings": {
+    "verdict": "Likely",
+    "text": "No yearly fall in the period shown."
+   }
+  }
+ ],
+ "extra": [
+  {
+   "id": "news",
+   "heading": "An event that changes the numbers, if there is one",
+   "text": [
+    "Delete `extra` when there is none. **Bold** and [links](https://example.com/) work."
+   ]
+  }
+ ],
+ "sections": {
+  "now": {
+   "heading": "The finding of the first chart, as a sentence",
+   "text": "What the yardstick means, and why it is used for this sector.",
+   "note": ""
+  },
+  "history": {
+   "heading": "The finding of the history chart",
+   "text": "How to read it.",
+   "note": ""
+  },
+  "cheap": {
+   "heading": "Test 1: cheap compared to what?",
+   "text": "Result of the three comparisons.",
+   "note": "Which comparison is misleading, and why."
+  },
+  "moat": {
+   "heading": "Test 2: is there a moat?",
+   "text": "Return on equity over the years, and evidence on pricing power.",
+   "note": ""
+  },
+  "earnings": {
+   "heading": "Test 3: will the earnings hold up?",
+   "text": "What could change the earnings. Is it cheap for a reason?",
+   "note": ""
+  },
+  "cash": {
+   "heading": "What the business spends to keep going",
+   "text": "Capital spending against EBITDA.",
+   "note": ""
+  }
+ },
+ "theses": [
+  {
+   "ticker": "AAA",
+   "own": "I own this because it raises prices every year and competitors cannot match its costs.",
+   "label": "Sell if",
+   "sell": "price increases stop, now {{facts.price_rise:p}}, or the estimate for next year, {{AAA.eps_e2:n2}}, keeps falling."
+  }
+ ],
+ "notes": [
+  "All numbers are invented."
+ ]
+}
